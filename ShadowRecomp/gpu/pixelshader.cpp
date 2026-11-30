@@ -205,10 +205,10 @@ void SetPixelShaderConstants(LocalRenderCommandQueue& queue)
 
 
 //SetPixelShaderConstant
-X86_FUNC_IMPL(__imp__sub_3DC790);
-X86_OVERRIDE_FUNC(sub_3DC790)
+X86_FUNC_IMPL(__imp__sub_252CA0);
+X86_OVERRIDE_FUNC(sub_252CA0)
 {
-	__imp__sub_3DC790(ctx, base);
+	__imp__sub_252CA0(ctx, base);
 
 	if (UpdatePixelShaderConstant(psh_constants))
 		g_pixelShaderConstantsAnyDirty = true;
@@ -216,12 +216,12 @@ X86_OVERRIDE_FUNC(sub_3DC790)
 
 
 // SetPixelShader
-X86_FUNC_IMPL(__imp__sub_3DC590);
-X86_OVERRIDE_FUNC(sub_3DC590)
+X86_FUNC_IMPL(__imp__sub_252AA0);
+X86_OVERRIDE_FUNC(sub_252AA0)
 {
 	auto Handle = X86_LOAD_U32(ctx.esp.u32 + 4);
 
-	__imp__sub_3DC590(ctx, base);
+	__imp__sub_252AA0(ctx, base);
 
 	RenderCommand cmd;
 	cmd.type = RenderCommandType::SetPixelShader;

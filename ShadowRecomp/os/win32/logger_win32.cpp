@@ -13,7 +13,7 @@ void os::logger::Init()
 
 void os::logger::Log(const std::string_view str, ELogType type, const char* func)
 {
-    if (!ShouldLog())
+    if (!os::process::g_consoleVisible)
         return;
 
     switch (type)
@@ -43,18 +43,16 @@ void os::logger::Log(const std::string_view str, ELogType type, const char* func
     {
         fmt::println("{}", str);
     }
-    fflush(stdout);
+
     SetConsoleTextAttribute(g_hStandardOutput, FOREGROUND_WHITE);
 }
 
-void os::logger::LogFile(const std::string_view str, const std::filesystem::path& fileName)
+void os::logger::LogFile(const std::string_view str, std::filesystem::path fileName)
 {
-    if (!ShouldLog())
-        return;
-
-    auto path_string = fileName.u8string();
+#ifndef NDEBUG
+    auto path_string = fileName.string();
     SetConsoleTextAttribute(g_hStandardOutput, FOREGROUND_YELLOW | FOREGROUND_INTENSITY);
-    fmt::println("{} '{}'...", str, reinterpret_cast<const char*>(path_string.c_str()));
-    fflush(stdout);
+    fmt::println("{} '{}'...", str, path_string);
     SetConsoleTextAttribute(g_hStandardOutput, FOREGROUND_WHITE);
+#endif
 }

@@ -91,11 +91,11 @@ public:
 		uint32_t funcAddr = (uint32_t)Interrupt->ServiceRoutine;
 
 
-		if (funcAddr == 0x4286AD)
+	/*	if (funcAddr == 0x4286AD)
 		{
 			return;
 		
-		}
+		}*/
 	
 
 		auto base = g_memory.base;
@@ -1322,12 +1322,12 @@ uint8_t* g_nv2aPtr = nullptr;
 // Because the game stores hardware address directly as a pointer, we have to swap it to our nv2a array that handle basic hardware stuff. 
 // We need to do that because we have to simulate vblank call since these are needed for the game to progress normally
 // Thus, whenever the game will write a vblank signal in our array, we can check that and simulate the wait properly.
-X86_FUNC_IMPL(__imp__sub_3D7B81);
+/*X86_FUNC_IMPL(__imp__sub_3D7B81);
 X86_OVERRIDE_FUNC(sub_3D7B81)
 {
 	__imp__sub_3D7B81(ctx, base);
 	X86_STORE_U32(ctx.ecx.u32, g_memory.MapVirtual(g_nv2aPtr)); //this will make the game write hardware value in our array directly.
-}
+}*/
 
 
 GUEST_FUNCTION_HOOK_STDCALL(__imp__RtlInitializeCriticalSection, RtlInitializeCriticalSection);
@@ -1439,7 +1439,7 @@ GUEST_FUNCTION_HOOK_STDCALL(__imp__AvSetDisplayMode, AvSetDisplayMode);
 GUEST_FUNCTION_HOOK_STDCALL(__imp__AvSendTVEncoderOption, AvSendTVEncoderOption);
 GUEST_FUNCTION_HOOK(__imp__DbgPrint, DbgPrint);
 
-GUEST_FUNCTION_HOOK(sub_2ADB04, XGetLanguage);
+// GUEST_FUNCTION_HOOK(sub_2ADB04, XGetLanguage);
 
 //XAutoPowerDownResetTimer
-GUEST_FUNCTION_STUB(sub_2B17E8);
+GUEST_FUNCTION_STUB(sub_121E22);

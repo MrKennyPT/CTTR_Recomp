@@ -19,7 +19,6 @@ static std::thread::id g_mainThreadId = std::this_thread::get_id();
 
 static void CloseAndSaveResources()
 {
-	RichPresence::ShadowRpc::Stop();
 	Video::Shutdown();
 	AudioShutDown();
 	Config::Save();
@@ -52,8 +51,8 @@ bool App::isInMainMenu() // 7 is library
 bool Window_OnSDLEvent(void*, SDL_Event* event);
 
 //main game loop
-X86_FUNC_IMPL(__imp__sub_57630);
-X86_OVERRIDE_FUNC(sub_57630)
+X86_FUNC_IMPL(__imp__sub_57630); // IF SOMEONE IS SEEING THIS
+X86_OVERRIDE_FUNC(sub_57630)     // I NEED HELP FINDING THE CORRECT FUNCTION IN CRASH'S .XBE
 {
 	double targetFps = GetTargetFPS();
 	if (targetFps >= FPS_MIN && targetFps < GetUnlockedFPS())
@@ -77,7 +76,7 @@ X86_OVERRIDE_FUNC(sub_57630)
 }
 
 //init
-X86_FUNC_IMPL(__imp__sub_11AD0);
+X86_FUNC_IMPL(__imp__sub_11AD0); // AND I NEED HELP HERE TOO
 X86_OVERRIDE_FUNC(sub_11AD0)
 {
 	App::s_isInit = true;

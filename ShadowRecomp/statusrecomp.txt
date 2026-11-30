@@ -1,0 +1,10 @@
+ShadowRecomp:
+audio - DONE
+cpu - DONE
+
+
+vou agora começar o kernel > kernel.cpp
+
+
+TER CUIDADO COM OS X86_STORE , X86_LOAD, GUEST_FUNCTION_HOOK e etc pois contém chamadas a instruções 
+relativas aos endereços de memória especificos de cada jogo

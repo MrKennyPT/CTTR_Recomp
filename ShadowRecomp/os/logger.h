@@ -1,9 +1,9 @@
 #pragma once
 
-#include <os/process.h>
+#include <source_location>
 
-#define LOG_IMPL(type, func, str)       (os::logger::ShouldLog() ? os::logger::Log(str, os::logger::ELogType::type, func) : void())
-#define LOGF_IMPL(type, func, str, ...) (os::logger::ShouldLog() ? os::logger::Log(fmt::format(str, ##__VA_ARGS__), os::logger::ELogType::type, func) : void())
+#define LOG_IMPL(type, func, str)       os::logger::Log(str, os::logger::ELogType::type, func)
+#define LOGF_IMPL(type, func, str, ...) os::logger::Log(fmt::format(str, ##__VA_ARGS__), os::logger::ELogType::type, func)
 
 // Function-specific logging.
 
@@ -63,16 +63,7 @@ namespace os::logger
         Error
     };
 
-    inline bool ShouldLog()
-    {
-#ifndef NDEBUG
-        return true;
-#else
-        return os::process::g_consoleVisible;
-#endif
-    }
-
     void Init();
     void Log(const std::string_view str, ELogType type = ELogType::None, const char* func = nullptr);
-    void LogFile(const std::string_view str, const std::filesystem::path& fileName);
+    void LogFile(const std::string_view str, std::filesystem::path fileName);
 }

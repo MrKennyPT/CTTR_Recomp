@@ -382,11 +382,11 @@ int32_t GetThreadPriorityImpl(GuestThreadHandle* hThread)
 #endif
 }
 
-GUEST_FUNCTION_HOOK_STDCALL(sub_2ADC8D, GetThreadPriorityImpl);
+//GUEST_FUNCTION_HOOK_STDCALL(sub_2ADC8D, GetThreadPriorityImpl);
 
-GUEST_FUNCTION_HOOK(sub_2ADF79, XAPILIBGetCurrentThreadId);
+//GUEST_FUNCTION_HOOK(sub_2ADF79, XAPILIBGetCurrentThreadId);
 
-GUEST_FUNCTION_STUB(sub_2B126A); // Some kernel hardware check, not needed on PC.
+//GUEST_FUNCTION_STUB(sub_2B126A); // Some kernel hardware check, not needed on PC.
 //GUEST_FUNCTION_STUB(sub_381F6C);
 
 //GUEST_FUNCTION_STUB(sub_2B1815); 

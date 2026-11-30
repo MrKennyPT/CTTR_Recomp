@@ -53,7 +53,7 @@ X_STREAMINPUT* get_Xbox_SetStreamSource(uint8_t id)
 
 
 //CreateVertexBuffer (left over debugging)
-X86_FUNC_IMPL(__imp__sub_2E6750);
+/*X86_FUNC_IMPL(__imp__sub_2E6750);
 X86_OVERRIDE_FUNC(sub_2E6750)
 {
 	int size = X86_LOAD_U32(ctx.esp.u32 + 4);
@@ -64,11 +64,12 @@ X86_OVERRIDE_FUNC(sub_2E6750)
 	//printf("Create VB %x - size: %d\n", (intptr_t)buffer, size);
 	//g_VBList.push_back({ buffer, nullptr, size });
 }
+*/
 
 //CreateAndGetVertexBuffer
 // As explained above, RW has its own dynamic pool for dynamc Vertex Buffer,
 // Those cannot be cached, so grab them here for upload later.
-X86_FUNC_IMPL(__imp__sub_2E67D0);
+/* X86_FUNC_IMPL(__imp__sub_2E67D0);
 X86_OVERRIDE_FUNC(sub_2E67D0)
 {
 	__imp__sub_2E67D0(ctx, base);
@@ -77,7 +78,7 @@ X86_OVERRIDE_FUNC(sub_2E67D0)
 	if (resource)
 		g_dynamicVertexBuffers.insert((GuestBuffer*)(base + resource));
 }
-
+*/
 bool IsDynamicVertexBuffer(GuestBuffer* buffer)
 {
 	return g_dynamicVertexBuffers.contains(buffer);
@@ -85,8 +86,8 @@ bool IsDynamicVertexBuffer(GuestBuffer* buffer)
 
 
 //LockVertexBuffer(X_D3DResource* buffer, ...)
-X86_FUNC_IMPL(__imp__sub_3D5FE0);
-X86_OVERRIDE_FUNC(sub_3D5FE0)
+X86_FUNC_IMPL(__imp__sub_24FA80);
+X86_OVERRIDE_FUNC(sub_24FA80)
 {
 	// The locked buffer's content may be overwritten, so drop only its
 	// remembered hashes. All other buffers keep theirs.
@@ -94,12 +95,12 @@ X86_OVERRIDE_FUNC(sub_3D5FE0)
 	if (resource)
 		g_vbTrustedHashes.erase((GuestBuffer*)(base + resource));
 
-	__imp__sub_3D5FE0(ctx, base);
+	__imp__sub_24FA80(ctx, base);
 }
 
 //SetStreamSource
-X86_FUNC_IMPL(__imp__sub_3D1E10);
-X86_OVERRIDE_FUNC(sub_3D1E10) {
+X86_FUNC_IMPL(__imp__sub_2509C0);
+X86_OVERRIDE_FUNC(sub_2509C0) {
 
 	auto StreamNumber = (uint32_t)GetHostParameter(ctx, 1);
 	auto buffer = (GuestBuffer*)GetHostParameter(ctx, 2, CallConvention::Stdcall, ParameterType::Pointer);
@@ -109,7 +110,7 @@ X86_OVERRIDE_FUNC(sub_3D1E10) {
 	g_Xbox_SetStreamSource[StreamNumber].Stride = stride;
 
 	//we need to let the original code run otherwise this preven't other vertex buffer to be used
-	__imp__sub_3D1E10(ctx, base);
+	__imp__sub_2509C0(ctx, base);
 }
 
 

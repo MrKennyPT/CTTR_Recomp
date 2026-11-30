@@ -369,12 +369,13 @@ int32_t IDirectSound_CommitDeferredSettings(int32_t keyDevice)
 	return S_OK;
 }
 
-void AudioConfigValueChangedCallback(X86Context* ctx, IConfigDef* config)
+
+/* void AudioConfigValueChangedCallback(X86Context* ctx, IConfigDef* config)
 {
 	if (config == &Config::VoiceLanguage)
 	{
 		auto base = g_memory.base;
-		GuestToHostFunction<void>(*ctx, sub_25C750); // stop all sound
+	//	GuestToHostFunction<void>(*ctx, sub_25C750); // stop all sound
 
 		const uint32_t newVoiceLang = (uint32_t)Config::VoiceLanguage.Value;
 		X86_STORE_U32(0x54DD8C, newVoiceLang); // set voice language to new value (eng or jp)
@@ -382,11 +383,11 @@ void AudioConfigValueChangedCallback(X86Context* ctx, IConfigDef* config)
 		// Call ADXF_LoadPartitionNw to re load voice asf file
 		if (newVoiceLang == (uint32_t)EVoiceLanguage::English)
 		{
-			GuestToHostFunction<void, CallConvention::Cdecl>(*ctx, sub_328BB0, 0, X86_LOAD_U32(0x51DDA0), 0, 0x54DED0);
+		//	GuestToHostFunction<void, CallConvention::Cdecl>(*ctx, sub_328BB0, 0, X86_LOAD_U32(0x51DDA0), 0, 0x54DED0);
 		}
 		else
 		{
-			GuestToHostFunction<void, CallConvention::Cdecl>(*ctx, sub_328BB0, 0, X86_LOAD_U32(0x51DD9C), 0, 0x54DED0);
+		//	GuestToHostFunction<void, CallConvention::Cdecl>(*ctx, sub_328BB0, 0, X86_LOAD_U32(0x51DD9C), 0, 0x54DED0);
 		}
 
 		// wait for the adx server to update its value properly (logic re used from IsndADX::CreateTask)
@@ -405,39 +406,40 @@ void AudioConfigValueChangedCallback(X86Context* ctx, IConfigDef* config)
 		X86_STORE_U32(0x51DD80, newVoiceLang);
 	}
 }
+	*/
 
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E5A27, DirectSoundCreate_r);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E5756, IDirectSound_CreateSoundBuffer);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E4EE9, IDirectSoundBuffer_SetBufferData);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E421C, IDirectSoundBuffer_GetStatus);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E4274, IDirectSoundBuffer_Lock);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E34B8, IDirectSoundBuffer_Unlock);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E35B5, CDirectSound_DownloadEffectsImage);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E4238, IDirectSoundBuffer_GetCurrentPosition);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E4258, IDirectSoundBuffer_SetCurrentPosition);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E419C, IDirectSoundBuffer_Play);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E41C0, IDirectSoundBuffer_Stop);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E41D8, IDirectSoundBuffer_StopEx);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E34BD, IDirectSoundBuffer_Release);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E412C, IDirectSoundBuffer_SetVolume);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E41FC, IDirectSoundBuffer_SetLoopRegion);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E4148, IDirectSoundBuffer_SetPitch);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E4164, IDirectSoundBuffer_SetHeadroom);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E48FA, IDirectSoundBuffer_SetFrequency);
+GUEST_FUNCTION_HOOK_STDCALL(sub_282937, DirectSoundCreate_r);
+GUEST_FUNCTION_HOOK_STDCALL(sub_28274D, IDirectSound_CreateSoundBuffer);
+GUEST_FUNCTION_HOOK_STDCALL(sub_282183, IDirectSoundBuffer_SetBufferData);
+GUEST_FUNCTION_HOOK_STDCALL(sub_2817BB, IDirectSoundBuffer_GetStatus);
+GUEST_FUNCTION_HOOK_STDCALL(sub_281813, IDirectSoundBuffer_Lock);
+GUEST_FUNCTION_HOOK_STDCALL(sub_280BF8, IDirectSoundBuffer_Unlock);
+GUEST_FUNCTION_HOOK_STDCALL(sub_280CF5, CDirectSound_DownloadEffectsImage);
+GUEST_FUNCTION_HOOK_STDCALL(sub_2817D7, IDirectSoundBuffer_GetCurrentPosition);
+GUEST_FUNCTION_HOOK_STDCALL(sub_2817F7, IDirectSoundBuffer_SetCurrentPosition);
+GUEST_FUNCTION_HOOK_STDCALL(sub_28177F, IDirectSoundBuffer_Play);
+GUEST_FUNCTION_HOOK_STDCALL(sub_2817A3, IDirectSoundBuffer_Stop);
+// GUEST_FUNCTION_HOOK_STDCALL(???, IDirectSoundBuffer_StopEx);
+GUEST_FUNCTION_HOOK_STDCALL(sub_280BFD, IDirectSoundBuffer_Release);
+GUEST_FUNCTION_HOOK_STDCALL(sub_28172B, IDirectSoundBuffer_SetVolume);
+// GUEST_FUNCTION_HOOK_STDCALL(???, IDirectSoundBuffer_SetLoopRegion);
+// GUEST_FUNCTION_HOOK_STDCALL(???, IDirectSoundBuffer_SetPitch);
+GUEST_FUNCTION_HOOK_STDCALL(sub_281747, IDirectSoundBuffer_SetHeadroom);
+GUEST_FUNCTION_HOOK_STDCALL(sub_281C35, IDirectSoundBuffer_SetFrequency);
 
 //3D Sound
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E497A, IDirectSoundBuffer_SetMinDistance);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E4180, IDirectSoundBuffer_SetMixBinVolumes_8);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E4916, IDirectSoundBuffer_SetMixBins);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E4956, IDirectSoundBuffer_SetMaxDistance);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E4932, IDirectSoundBuffer_SetConeAngles);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E499E, IDirectSoundBuffer_SetPosition);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E577A, IDirectSound_SetAllParameters);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E5861, IDirectSound_SetI3DL2Listener);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E579A, IDirectSound_SetDistanceFactor);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E583D, IDirectSound_SetRolloffFactor);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E5808, IDirectSound_SetPosition);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E57BE, IDirectSound_SetOrientation);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E52DC, IDirectSound_CommitDeferredSettings);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3E4FB4, CDirectSound_CommitDeferredSettings);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_3E497A, IDirectSoundBuffer_SetMinDistance);
+GUEST_FUNCTION_HOOK_STDCALL(sub_281763, IDirectSoundBuffer_SetMixBinVolumes_8);
+GUEST_FUNCTION_HOOK_STDCALL(sub_281C51, IDirectSoundBuffer_SetMixBins);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_3E4956, IDirectSoundBuffer_SetMaxDistance);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_3E4932, IDirectSoundBuffer_SetConeAngles);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_3E499E, IDirectSoundBuffer_SetPosition);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_3E577A, IDirectSound_SetAllParameters);
+GUEST_FUNCTION_HOOK_STDCALL(sub_282771, IDirectSound_SetI3DL2Listener);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_3E579A, IDirectSound_SetDistanceFactor);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_3E583D, IDirectSound_SetRolloffFactor);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_3E5808, IDirectSound_SetPosition);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_3E57BE, IDirectSound_SetOrientation);
+GUEST_FUNCTION_HOOK_STDCALL(sub_282576, IDirectSound_CommitDeferredSettings);
+GUEST_FUNCTION_HOOK_STDCALL(sub_28224E, CDirectSound_CommitDeferredSettings);
 

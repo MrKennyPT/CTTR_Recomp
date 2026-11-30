@@ -105,7 +105,7 @@ static double g_captureTime{};
 static std::array<uint8_t, SDL_SCANCODE_COUNT> g_capturePrevKeys{};
 static input::PadButtonValues g_capturePrevPadButtons{};
 
-void AudioConfigValueChangedCallback(X86Context* ctx, IConfigDef* config);
+//void AudioConfigValueChangedCallback(X86Context* ctx, IConfigDef* config);
 
 static bool IsLivePreviewActive()
 {
@@ -783,7 +783,7 @@ static void DrawOption
 					if (config->Value != s_oldValue)
 					{
 						VideoConfigValueChangedCallback(config);
-						AudioConfigValueChangedCallback(ctx, config);
+					//	AudioConfigValueChangedCallback(ctx, config);
 
 						if (config->ApplyCallback)
 						{

@@ -218,7 +218,7 @@ void D3DDevice_EndPush(DWORD* pPush)
 }
 
 
-GUEST_FUNCTION_HOOK_STDCALL(sub_3D4740, D3DDevice_BeginPush);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3D4760, D3DDevice_EndPush);
+//GUEST_FUNCTION_HOOK_STDCALL(sub_3D4740, D3DDevice_BeginPush);
+//GUEST_FUNCTION_HOOK_STDCALL(sub_3D4760, D3DDevice_EndPush);
 
-GUEST_FUNCTION_HOOK(sub_2C51C0, _rpSkinXboxSetMaterialColor);
+//GUEST_FUNCTION_HOOK(sub_2C51C0, _rpSkinXboxSetMaterialColor);

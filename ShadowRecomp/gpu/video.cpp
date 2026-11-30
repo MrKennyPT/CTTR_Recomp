@@ -3557,13 +3557,14 @@ void Video::EndGameThreadProfiler()
 // and do a hacky method to fix that.
 static thread_local bool isPresentIntervalOne = true;
 //rwD3D8RasterShowRaster (used to Present)
-X86_FUNC_IMPL(__imp__sub_2DDC00);
+/*X86_FUNC_IMPL(__imp__sub_2DDC00);
 X86_OVERRIDE_FUNC(sub_2DDC00)
 {
 	isPresentIntervalOne = (X86_LOAD_U8(ctx.esp.u32 + 0xC) & 1) != 0;
 	__imp__sub_2DDC00(ctx, base);
 	isPresentIntervalOne = true;
 }
+*/
 
 void Video::Present(X86Context* ctx)
 {
@@ -4160,7 +4161,7 @@ static GuestSurface* GetSurfaceLevel(GuestTexture* texture, int32_t level, X_D3D
 	return surface;
 }
 
-X86_FUNC_IMPL(__imp__sub_3DA010);
+/*X86_FUNC_IMPL(__imp__sub_3DA010);
 //CreateSurfaceLevel = "view" or "interface" to access ONE specific level/slice of a texture resource.
 GuestSurface* CreateSurfaceOfTexture(X86Context& ctx, X_D3DFORMAT Format, uint32_t size, GuestBaseTexture* pParent, int32_t pvData)
 {
@@ -4175,7 +4176,7 @@ GuestSurface* CreateSurfaceOfTexture(X86Context& ctx, X_D3DFORMAT Format, uint32
 	g_userHeap.Free(gSurface);
 	return newSurface;
 }
-
+*/
 //CreateDepthStencilSurface
 GuestSurface* CreateStandAloneSurface(int32_t Width, int32_t Height, int32_t a3, X_D3DFORMAT Format)
 {
@@ -4326,7 +4327,7 @@ void SetResolution(int adapter, unsigned int a2, uint32_t a3)
 }
 
 
-X86_FUNC_IMPL(__imp__sub_3DDAB0); //CreateDevice
+X86_FUNC_IMPL(__imp__sub_24C940); //CreateDevice
 
 int32_t Direct3D_CreateDevice_r(X86Context& ctx, int32_t Adapter, int32_t DeviceType, int32_t hFocusWindow, char Flags, X_D3DPRESENT_PARAMETERS* pPresentationParameters, uint32_t* device)
 {
@@ -4371,7 +4372,7 @@ int32_t Direct3D_CreateDevice_r(X86Context& ctx, int32_t Adapter, int32_t Device
 	InitGuestRenderStatePointer((uint32_t*)(base + g_RenderStateAddr));
 	BuildRenderStateMappingTable();
 
-	__imp__sub_3DDAB0(ctx, base);
+	__imp__sub_24C940(ctx, base);
 	ctx.esp.u32 -= 28; //readjust esp because of calling original function
 
 	return 0; //success
@@ -4605,15 +4606,15 @@ void CRI_BlockUntilVerticalBlank()
 {
 	// Per-thread pacer: each decoding thread holds its own vblank phase, and
 	// the pacer's oversleep compensation keeps the period drift-free.
-	thread_local FramePacer vblankPacer;
+	// thread_local FramePacer vblankPacer;
 
-	const uint32_t entry = GuestThread::GetCurrentThreadEntry();
-	const bool isAdxServiceThread = entry == ADXM_VSYNC_THREAD || entry == ADXM_FS_THREAD;
+	// const uint32_t entry = GuestThread::GetCurrentThreadEntry();
+	// const bool isAdxServiceThread = entry == ADXM_VSYNC_THREAD || entry == ADXM_FS_THREAD;
 
-	const double vblankHz = std::max(GetTargetFPS(), 60.0); // account for both FMV at 30 fps and higher than 60
+	// const double vblankHz = std::max(GetTargetFPS(), 60.0); // account for both FMV at 30 fps and higher than 60
 
-	vblankPacer.SetFpsLimit(isAdxServiceThread ? 60.0 : vblankHz);
-	vblankPacer.EndFrame(FramePacer::WaitMode::SleepOnly);
+	// vblankPacer.SetFpsLimit(isAdxServiceThread ? 60.0 : vblankHz);
+	// vblankPacer.EndFrame(FramePacer::WaitMode::SleepOnly);
 }
 
 
@@ -4922,11 +4923,11 @@ static void ReplaceDeviceSurface(uint32_t device, uint32_t offset, GuestSurface*
 
 //D3D8::CDevice_InitializeFrameBuffers 
 // (this function create backbuffer and stencil)
-X86_FUNC_IMPL(__imp__sub_3D5140);
-X86_OVERRIDE_FUNC(sub_3D5140)
+X86_FUNC_IMPL(__imp__sub_253670);
+X86_OVERRIDE_FUNC(sub_253670)
 {
 	uint32_t device = ctx.ecx.u32;
-	__imp__sub_3D5140(ctx, base);
+	__imp__sub_253670(ctx, base);
 
 	if ((int32_t)ctx.eax.u32 < 0)
 		return;
@@ -4946,7 +4947,7 @@ static std::recursive_mutex g_guestRefCountMutex;
 
 //Specify where it should draws (Either framebuffer surface or texture surface)
 //on DX8 Xbox, SetDepthStencilSurface is merged with SetRenderTarget.
-X86_FUNC_IMPL(__imp__sub_3D0040);
+X86_FUNC_IMPL(__imp__sub_24D090);
 void D3DDevice_SetRenderTarget(X86Context& ctx, GuestSurface* surface, GuestSurface* pNewZStencil)
 {
 	std::lock_guard lock(g_guestRefCountMutex);
@@ -4957,7 +4958,7 @@ void D3DDevice_SetRenderTarget(X86Context& ctx, GuestSurface* surface, GuestSurf
 	GuestSurface* newSurface = surface;
 	GuestSurface* newDepthStencil = pNewZStencil;
 
-	__imp__sub_3D0040(ctx, base);
+	__imp__sub_24D090(ctx, base);
 	ctx.SubEsp(3);
 
 	// The game calls this function with no depth buffer for render target composites.
@@ -5042,13 +5043,13 @@ static void ProcSetDepthStencilSurface(const RenderCommand& cmd)
 	SetDirtyValue(g_dirtyStates.pipelineState, g_pipelineState.depthStencilFormat, args.depthStencil != nullptr ? args.depthStencil->format : RenderFormat::UNKNOWN);
 }
 
-X86_FUNC_IMPL(__imp__sub_3D0680);
+X86_FUNC_IMPL(__imp__sub_24D6D0);
 void D3DDevice_SetViewport(X86Context& ctx, GuestViewport* viewport)
 {
 
 	//call original func first
 	auto base = g_memory.base;
-	__imp__sub_3D0680(ctx, base);
+	__imp__sub_24D6D0(ctx, base);
 	ctx.esp.u32 -= 8;
 
 	if (viewport == nullptr) //they can call this with a null viewport for some reason
@@ -5203,15 +5204,15 @@ void D3DDevice_Clear(uint32_t count, _D3DRECT* pRects, uint32_t flags, uint32_t 
 }
 
 //D3DDevice_SetTransform
-X86_FUNC_IMPL(__imp__sub_3CFCD0);
-X86_OVERRIDE_FUNC(sub_3CFCD0)
+X86_FUNC_IMPL(__imp__sub_24CB10);
+X86_OVERRIDE_FUNC(sub_24CB10)
 {
 	X_D3DTRANSFORMSTATETYPE State = (X_D3DTRANSFORMSTATETYPE)X86_LOAD_U32(ctx.esp.u32 + 4);
 	auto matrixAddr = X86_LOAD_U32(ctx.esp.u32 + 8);
 	D3DMATRIX* pMatrix = (D3DMATRIX*)g_memory.Translate(matrixAddr);
 
 	//we let the original code run first (todo check if that's needed)
-	__imp__sub_3CFCD0(ctx, base);
+	__imp__sub_24CB10(ctx, base);
 
 	if (memcmp(&g_Transforms[State], pMatrix, sizeof(*pMatrix)) == 0)
 		return;
@@ -6392,14 +6393,14 @@ static void ProcSetPixelShaderConstants(const RenderCommand& cmd)
 
 
 //D3DResource_Release
-X86_FUNC_IMPL(__imp__sub_3D5F10);
-X86_OVERRIDE_FUNC(sub_3D5F10)
+X86_FUNC_IMPL(__imp__sub_24F8A0);
+X86_OVERRIDE_FUNC(sub_24F8A0)
 {
 	auto resource = X86_LOAD_U32(ctx.esp.u32 + 4);
 	if (resource)
 	{
 		std::lock_guard lock(g_guestRefCountMutex);
-		__imp__sub_3D5F10(ctx, base);
+		__imp__sub_24F8A0(ctx, base);
 	}
 	else
 	{
@@ -6408,7 +6409,7 @@ X86_OVERRIDE_FUNC(sub_3D5F10)
 }
 
 //Free Vertex Buffer
-X86_FUNC_IMPL(__imp__sub_2E6140);
+/*X86_FUNC_IMPL(__imp__sub_2E6140);
 X86_OVERRIDE_FUNC(sub_2E6140)
 {
 	auto resource = X86_LOAD_U32(ctx.esp.u32 + 4);
@@ -6429,10 +6430,10 @@ X86_OVERRIDE_FUNC(sub_2E6140)
 	}
 
 	__imp__sub_2E6140(ctx, base);
-}
+}*/
 
 //CreateStandAloneSurface
-X86_FUNC_IMPL(__imp__sub_3DA0A0);
+/*X86_FUNC_IMPL(__imp__sub_3DA0A0);
 X86_OVERRIDE_FUNC(sub_3DA0A0)
 {
 
@@ -6461,6 +6462,7 @@ X86_OVERRIDE_FUNC(sub_3DA0A0)
 
 	ctx.esp.u32 += 4;
 }
+	*/
 
 // Stubbed DX8 functions
 
@@ -6700,31 +6702,31 @@ static std::thread g_renderThread([]
 	});
 
 
-GUEST_FUNCTION_HOOK_STDCALL(sub_3DDAB0, Direct3D_CreateDevice_r);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3DD950, SetResolution);
+GUEST_FUNCTION_HOOK_STDCALL(sub_24C940, Direct3D_CreateDevice_r);
+//GUEST_FUNCTION_HOOK_STDCALL(???, SetResolution);
 
 //Resource
-GUEST_FUNCTION_HOOK_STDCALL(sub_3DA010, CreateSurfaceOfTexture);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3D0040, D3DDevice_SetRenderTarget);
+//GUEST_FUNCTION_HOOK_STDCALL(sub_3DA010, CreateSurfaceOfTexture);
+GUEST_FUNCTION_HOOK_STDCALL(sub_24D090, D3DDevice_SetRenderTarget);
 
 //Rendering
-GUEST_FUNCTION_HOOK_STDCALL(sub_3D0680, D3DDevice_SetViewport);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3D6BF0, D3DDevice_Clear);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3DC1F0, DrawIndexedPrimitive);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3DC150, DrawPrimitive);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3DBFE0, DrawPrimitiveUP);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3DD560, D3DDevice_Swap); //Present
+GUEST_FUNCTION_HOOK_STDCALL(sub_24D6D0, D3DDevice_SetViewport);
+GUEST_FUNCTION_HOOK_STDCALL(sub_252620, D3DDevice_Clear);
+GUEST_FUNCTION_HOOK_STDCALL(sub_24FE00, DrawIndexedPrimitive);
+GUEST_FUNCTION_HOOK_STDCALL(sub_24FD60, DrawPrimitive);
+GUEST_FUNCTION_HOOK_STDCALL(sub_24FBF0, DrawPrimitiveUP);
+GUEST_FUNCTION_HOOK_STDCALL(sub_24F280, D3DDevice_Swap); //Present
 
 // Misc
 
 // adx and fmv decoding requires vblank signal
-GUEST_FUNCTION_HOOK(sub_3CFE70, CRI_BlockUntilVerticalBlank);
+//GUEST_FUNCTION_HOOK(sub_3CFE70, CRI_BlockUntilVerticalBlank);
 
 //			==== STUB  ====
-GUEST_FUNCTION_HOOK(sub_3D3240, D3D_CommonSetDebugRegisters);
-GUEST_FUNCTION_HOOK(sub_3D0F10, D3Device_IsBusy);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3D4720, D3DDevice_IsFencePending);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3D5F60, D3DResource_BlockUntilNotBusy);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3D4950, D3D_BlockOnTime);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3DD8B0, D3D_GetAdapterModeCount);
-GUEST_FUNCTION_HOOK_STDCALL(sub_3D0F40, D3D_SetTileNoWait);
+GUEST_FUNCTION_HOOK(sub_251D60, D3D_CommonSetDebugRegisters);
+GUEST_FUNCTION_HOOK(sub_24DFF0, D3Device_IsBusy);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_3D4720, D3DDevice_IsFencePending);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_3D5F60, D3DResource_BlockUntilNotBusy);
+GUEST_FUNCTION_HOOK_STDCALL(sub_255170, D3D_BlockOnTime);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_3DD8B0, D3D_GetAdapterModeCount);
+GUEST_FUNCTION_HOOK_STDCALL(sub_24E120, D3D_SetTileNoWait);

@@ -5,9 +5,9 @@
 #include "x86_context.h"
 #include <os/logger.h>
 
-constexpr size_t XBE_END_ADDR = 0x006A1000ull;
-constexpr size_t HEAP_BEGIN = XBE_END_ADDR + 0x1000000; //Start heap way after XBE
-constexpr size_t HEAP_END = 0xA0000000;
+constexpr size_t XBE_END_ADDR = 0x006A1000ull; // TENHO QUE MUDAR ISTO
+constexpr size_t HEAP_BEGIN = XBE_END_ADDR + 0x1000000; //Start heap way after XBE, TENHO QUE MUDAR ISTO
+constexpr size_t HEAP_END = 0xA0000000; // TENHO QUE MUDAR ISTO
 
 // The physical heap has to stop before the hardware apertures, otherwise we will
 // risk a memory overflow on top of the NV2A register region.
@@ -183,15 +183,15 @@ int XAPILIB_VirtualFree_r(int baseAddr, int size, int allocType)
 }
 
 //create heap
-GUEST_FUNCTION_HOOK(sub_2ABFCB, AllocateHeap_r);
+//GUEST_FUNCTION_HOOK(sub_2ABFCB, AllocateHeap_r);
 
-GUEST_FUNCTION_HOOK_STDCALL(sub_2AC3EF, RtlAllocateHeap);
-GUEST_FUNCTION_HOOK_STDCALL(sub_2ACD5E, RtlReAllocateHeap); //will get called by realloc too
-GUEST_FUNCTION_HOOK_STDCALL(sub_2ADA9A, XAPILIB_VirtualAlloc_r);
+//GUEST_FUNCTION_HOOK_STDCALL(sub_2AC3EF, RtlAllocateHeap);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_2ACD5E, RtlReAllocateHeap); //will get called by realloc too
+// GUEST_FUNCTION_HOOK_STDCALL(sub_2ADA9A, XAPILIB_VirtualAlloc_r);
 
 //GUEST_FUNCTION_HOOK(sub_37E229, free_r);
-GUEST_FUNCTION_HOOK_STDCALL(sub_2B0494, XAPILIB_XMemFree_r);
-GUEST_FUNCTION_HOOK_STDCALL(sub_2ACB6A, FreeBlock);
-GUEST_FUNCTION_HOOK_STDCALL(sub_2ADAC8, XAPILIB_VirtualFree_r);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_2B0494, XAPILIB_XMemFree_r);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_2ACB6A, FreeBlock);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_2ADAC8, XAPILIB_VirtualFree_r);
 
-GUEST_FUNCTION_HOOK_STDCALL(sub_2AD48C, RtlFreeHeap);
+// GUEST_FUNCTION_HOOK_STDCALL(sub_2AD48C, RtlFreeHeap);

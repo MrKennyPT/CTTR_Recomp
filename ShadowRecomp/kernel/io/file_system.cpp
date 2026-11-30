@@ -216,7 +216,7 @@ FileHandle* XCreateFile_r(const char* SourceString, ULONG CreateDisposition, ULO
 
 	if (CreateDisposition_ == FILE_OPEN || CreateDisposition_ == FILE_OPEN_IF)
 	{
-		os::logger::LogFile("Loading", filePath);
+		os::logger::LogFile("Loading", filePath.c_str());
 		fileOpenMode |= std::ios::in;
 	}
 	else
@@ -237,7 +237,7 @@ FileHandle* XCreateFile_r(const char* SourceString, ULONG CreateDisposition, ULO
 
 	if (fileOpenMode & std::ios::out)
 	{
-		os::logger::LogFile("Write", filePath);
+		os::logger::LogFile("Write", filePath.c_str());
 	}
 
 	std::error_code ec;
@@ -570,7 +570,7 @@ int CacheGameFiles(int a1)
 }
 
 // load save data
-X86_FUNC_IMPL(__imp__sub_2A4420);
+/*X86_FUNC_IMPL(__imp__sub_2A4420);
 X86_OVERRIDE_FUNC(sub_2A4420)
 {
 	__imp__sub_2A4420(ctx, base);
@@ -578,10 +578,10 @@ X86_OVERRIDE_FUNC(sub_2A4420)
 	{
 		AchievementManager::SaveBinary();
 	}
-}
+}*/
 
 // XAPILIB::XCreateSaveGame
-X86_FUNC_IMPL(__imp__sub_2AEC9A);
+/*X86_FUNC_IMPL(__imp__sub_2AEC9A);
 X86_OVERRIDE_FUNC(sub_2AEC9A)
 {
 	__imp__sub_2AEC9A(ctx, base);
@@ -590,8 +590,9 @@ X86_OVERRIDE_FUNC(sub_2AEC9A)
 		AchievementManager::SaveBinary();
 	}
 }
+	*/
 
-GUEST_FUNCTION_HOOK_STDCALL(sub_2AF653, XCreateFile_r);
+/*GUEST_FUNCTION_HOOK_STDCALL(sub_2AF653, XCreateFile_r);
 GUEST_FUNCTION_HOOK_STDCALL(sub_2ADFF0, XReadFile_r);
 GUEST_FUNCTION_HOOK_STDCALL(sub_2AE0DD, XWriteFile_r);
 GUEST_FUNCTION_HOOK_STDCALL(sub_2AE45E, XGetFileSize_r);
@@ -607,3 +608,4 @@ GUEST_FUNCTION_HOOK_STDCALL(sub_2B04AE, CreateSaveFolder);
 
 // stub
 GUEST_FUNCTION_HOOK(sub_332B60, CacheGameFiles);
+*/

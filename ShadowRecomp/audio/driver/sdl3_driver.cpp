@@ -120,18 +120,18 @@ static bool IsEventTrack(const std::string& name)
 }
 
 // TObjBGM::Play
-X86_FUNC_IMPL(__imp__sub_25CBB0);
-X86_OVERRIDE_FUNC(sub_25CBB0)
-{
-	if (g_isStartingEventAudio)
-	{
-		const uint32_t bgm = ctx.ecx.u32;
-		auto* name = reinterpret_cast<const char*>(base + bgm + BGM_NAME);
-		std::lock_guard<std::mutex> lock(g_eventTracksMutex);
-		g_eventTracks.emplace(name, strnlen(name, BGM_NAME_SIZE));
-	}
-	__imp__sub_25CBB0(ctx, base);
-}
+// X86_FUNC_IMPL(__imp__sub_25CBB0);
+// X86_OVERRIDE_FUNC(sub_25CBB0)
+// {
+// 	if (g_isStartingEventAudio)
+// 	{
+// 		const uint32_t bgm = ctx.ecx.u32;
+// 		auto* name = reinterpret_cast<const char*>(base + bgm + BGM_NAME);
+// 		std::lock_guard<std::mutex> lock(g_eventTracksMutex);
+// 		g_eventTracks.emplace(name, strnlen(name, BGM_NAME_SIZE));
+// 	}
+// 	__imp__sub_25CBB0(ctx, base);
+// }
 
 void AudioShutDown()
 {
@@ -860,24 +860,24 @@ float SHTHR_SOUNDBUFFER_Impl::GetUserVolume() const
 // TObjBGM = Music or Event
 // TObjSERIF = Voice
 // Anything else = SFD
-void SHTHR_SOUNDBUFFER_Impl::DetermineStreamType()
-{
-	auto base = g_memory.base;
-	const uint32_t bgm = FindIsndObject(g_TOBJBGM, BGM_ADXT, keyBuffer);
-	if (bgm)
-	{
-		const std::string name = GetAdxtFileName(X86_LOAD_U32(bgm + BGM_ADXT));
-		mSourceType = IsEventTrack(name) ? SOURCE_TYPE_EVENTS : SOURCE_TYPE_MUSIC;
-	}
-	else if (FindIsndObject(g_TOBJSERIF, SERIF_ADXT, keyBuffer))
-	{
-		mSourceType = SOURCE_TYPE_VOICES;
-	}
-	else if (this->isStreaming)
-	{
-		mSourceType = SOURCE_TYPE_SFD;
-	}
-}
+// void SHTHR_SOUNDBUFFER_Impl::DetermineStreamType()
+// {
+// 	auto base = g_memory.base;
+// 	const uint32_t bgm = FindIsndObject(g_TOBJBGM, BGM_ADXT, keyBuffer);
+// 	if (bgm)
+// 	{
+// 		const std::string name = GetAdxtFileName(X86_LOAD_U32(bgm + BGM_ADXT));
+// 		mSourceType = IsEventTrack(name) ? SOURCE_TYPE_EVENTS : SOURCE_TYPE_MUSIC;
+// 	}
+// 	else if (FindIsndObject(g_TOBJSERIF, SERIF_ADXT, keyBuffer))
+// 	{
+// 		mSourceType = SOURCE_TYPE_VOICES;
+// 	}
+// 	else if (this->isStreaming)
+// 	{
+// 		mSourceType = SOURCE_TYPE_SFD;
+// 	}
+// }
 
 int SHTHR_SOUNDBUFFER_Impl::GetStatus(uint32_t* pdwStatus)
 {
@@ -1005,7 +1005,7 @@ int SHTHR_SOUNDBUFFER_Impl::Play(int dwReserved1, int dwPriority, uint32_t dwFla
 	std::lock_guard<std::mutex> lock(mutex);
 	this->mPlay = true;
 	this->mPlayFlags = dwFlags;
-	DetermineStreamType();
+//	DetermineStreamType();
 	if ((dwFlags & X_DSBPLAY_FROMSTART)) {
 		mBufferReadLoc = 0;
 		if (mAudioStream)

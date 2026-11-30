@@ -5,7 +5,6 @@ CONFIG_DEFINE_ENUM_LOCALISED("System", ELanguage, Language, ELanguage::English, 
 CONFIG_DEFINE_ENUM_LOCALISED("System", EVoiceLanguage, VoiceLanguage, EVoiceLanguage::English, false);
 CONFIG_DEFINE_LOCALISED("System", bool, Subtitles, true, false);
 CONFIG_DEFINE_LOCALISED("System", bool, Hints, true, false);
-CONFIG_DEFINE_LOCALISED("System", bool, AchievementNotifications, true, false);
 CONFIG_DEFINE_LOCALISED("System", bool, ConfirmationPrompt, true, false);
 CONFIG_DEFINE_LOCALISED("System", bool, EnablePartnerIntro, true, false);
 CONFIG_DEFINE("System", bool, ShowConsole, false, false);
@@ -87,7 +86,6 @@ CONFIG_DEFINE_LOCALISED("Audio", float, EffectsVolume, 1.0f, false);
 CONFIG_DEFINE_LOCALISED("Audio", float, VoicesVolume, 1.0f, false);
 CONFIG_DEFINE_LOCALISED("Audio", float, CutsceneVolume, 1.0f, false);
 CONFIG_DEFINE_LOCALISED("Audio", bool, MuteOnFocusLost, true, false);
-CONFIG_DEFINE_LOCALISED("Audio", bool, IdleChaosPowersMusic, true, false);
 
 CONFIG_DEFINE_LOCALISED("Audio", bool, MusicAttenuation, false, false);
 
@@ -117,42 +115,8 @@ CONFIG_DEFINE("Video", float, ProfilerFontScale, 0.7f, false);
 CONFIG_DEFINE("Video", uint32_t, MaxFrameLatency, 2, false);
 
 CONFIG_DEFINE_HIDDEN("Codes", bool, QuickBoot, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, InfiniteLives, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, AllStagesUnlocked, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, UseOfficialTitleOnTitleBar, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, EasyLastStoryUnlock, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, InfiniteAmmo, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, FillChaosControlGaugeOnInput, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, FillChaosBlastGaugeOnInput, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, VacuumAnyEnemy, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, VacuumGivePointsOnFireSuck, false, false);
+
 CONFIG_DEFINE_HIDDEN("Codes", bool, XboxEarlyTargetBehavior, false, false);
 CONFIG_DEFINE_HIDDEN("Codes", bool, HoldLTForceJumpDash, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, ReloadedMod, false, true);
-CONFIG_DEFINE_HIDDEN("Codes", bool, ReloadedModOriginalExpertRingDropBehavior, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, ReloadedModOriginalElecCodeEnemySpeed, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, ReloadedModOriginalEscapePodHealth, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, ReloadedModOriginalSkid, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, ReloadedModOriginalCarPhysics, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, ReloadedModOriginalAirSaucerPhysics, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, ReloadedModOriginalAirSaucerDoubleJump, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, ReloadedModOriginalWeaponKnockback, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, ReloadedModDisableGhostRedRings, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, ReloadedModDisableSRank, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, ExtendedMultiplayer, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", uint32_t, ExtendedMultiplayerPlayerCount, 2, false);
-CONFIG_DEFINE_HIDDEN("Codes", int32_t, ExtendedMultiplayerP1CharId, -1, false);
-CONFIG_DEFINE_HIDDEN("Codes", int32_t, ExtendedMultiplayerP2CharId, -1, false);
-CONFIG_DEFINE_HIDDEN("Codes", int32_t, ExtendedMultiplayerP3CharId, -1, false);
-CONFIG_DEFINE_HIDDEN("Codes", int32_t, ExtendedMultiplayerP4CharId, -1, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, PlayAsBattleCharacters, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, ShadowAndroidsNoEmbeddedWeapons, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, SelectModeExpertStages, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, SelectModeEnableLastStoryDevilDoomSlots, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, SkipLoadingAnyEvents, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, SingleFrameInvulnRecovery, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, AllPartnersCanHomingAttack, false, false);
-CONFIG_DEFINE_HIDDEN("Codes", bool, UnlockGeoColiNameRestrictions, false, false);
 
-CONFIG_DEFINE("Update", bool, CheckForUpdates, true, false);
-CONFIG_DEFINE("Update", time_t, LastChecked, 0, false);
+CONFIG_DEFINE_HIDDEN("Codes", bool, UnlockGeoColiNameRestrictions, false, false);
