@@ -1,5 +1,5 @@
 <p align="center">
-    
+    <img src="https://github.com/MrKennyPT/CTTR_Recomp/blob/master/ShadowRecompResources/images/logo/logo.png?raw=true" width="1024"/>
 </p>
 
 <h3 align="center">
