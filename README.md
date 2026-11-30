@@ -100,13 +100,6 @@ Crash Tag Team Racing Recompiled does not have an official website.
 **You cannot use the files from the GameCube or PlayStation 2 version of the game.**  
 Supporting these files would require an entirely new recompilation to handle all the differences.
 
-### Where are save data & configs?
-
-- Windows: `%APPDATA%\ShadowRecomp\`
-- Linux: `~/.config/ShadowRecomp/`
-
-Inside, saves are in `save/` and settings in `config.toml`.
-
 You can also create `portable.txt` beside the `.exe` to keep everything in
 your game folder.
 
