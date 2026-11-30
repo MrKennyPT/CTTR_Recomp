@@ -96,20 +96,20 @@ jobs:
             vcpkg-${{ runner.os }}-${{ matrix.arch.name }}-
 
       - name: Prepare Project
-        run: cp ./private/* ./ShadowRecompLib/private
+        run: cp ./private/* ./CTTR_RecompLib/private
 
       - name: Configure Project
         run: cmake . --preset ${{ env.CMAKE_PRESET }} -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache -DSHADOW_RECOMP_XBOXRECOMP2=binary -DSHADOW_RECOMP_MARCH=${{ env.SHADOW_RECOMP_MARCH }}
 
       - name: Build Project
-        run: cmake --build ./out/build/${{ env.CMAKE_PRESET }} --target ShadowRecomp
+        run: cmake --build ./out/build/${{ env.CMAKE_PRESET }} --target CTTR_Recomp
 
       - name: Pack Release
-        run: tar -czf ./ShadowRecomp-Linux-${{ matrix.arch.name }}-${{ env.CMAKE_PRESET }}${{ env.MARCH_SUFFIX }}.tar.gz -C ./out/build/${{ env.CMAKE_PRESET }}/ShadowRecomp ShadowRecomp libdxcompiler.so
+        run: tar -czf ./CTTR_Recomp-Linux-${{ matrix.arch.name }}-${{ env.CMAKE_PRESET }}${{ env.MARCH_SUFFIX }}.tar.gz -C ./out/build/${{ env.CMAKE_PRESET }}/CTTR_Recomp CTTR_Recomp libdxcompiler.so
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ShadowRecomp-Linux-${{ matrix.arch.name }}-${{ env.CMAKE_PRESET }}${{ env.MARCH_SUFFIX }}
-          path: ./ShadowRecomp-Linux-${{ matrix.arch.name }}-${{ env.CMAKE_PRESET }}${{ env.MARCH_SUFFIX }}.tar.gz
+          name: CTTR_Recomp-Linux-${{ matrix.arch.name }}-${{ env.CMAKE_PRESET }}${{ env.MARCH_SUFFIX }}
+          path: ./CTTR_Recomp-Linux-${{ matrix.arch.name }}-${{ env.CMAKE_PRESET }}${{ env.MARCH_SUFFIX }}.tar.gz
           retention-days: 3

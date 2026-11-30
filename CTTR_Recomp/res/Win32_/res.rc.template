@@ -24,12 +24,12 @@ BEGIN
     BEGIN
         BLOCK "080904B0" // English (UK), Unicode
         BEGIN
-            VALUE "ProductName",      "Shadow Recompiled"
-            VALUE "FileDescription",  "Shadow Recompiled"
+            VALUE "ProductName",      "CTTR Recompiled"
+            VALUE "FileDescription",  "CTTR Recompiled"
             VALUE "CompanyName",      "FoxWorkshop"
             VALUE "FileVersion",      SHADOW_RECOMP_VERSION_STR
             VALUE "ProductVersion",   SHADOW_RECOMP_VERSION_STR
-            VALUE "InternalName",     "ShadowRecomp"
+            VALUE "InternalName",     "CTTR_Recomp"
             VALUE "OriginalFilename", "shadow.exe"
         END
     END

@@ -1,5 +1,5 @@
 <p align="center">
-    <img src="https://github.com/MrKennyPT/CTTR_Recomp/blob/master/ShadowRecompResources/images/logo/logo.png?raw=true" width="1024"/>
+    <img src="https://github.com/MrKennyPT/CTTR_Recomp/blob/master/CTTR_RecompResources/images/logo/logo.png?raw=true" width="1024"/>
 </p>
 
 <h3 align="center">
@@ -7,7 +7,7 @@
 </h3>
 
 <p align="center">
-    <a href="https://github.com/FoxWorkshop/ShadowRecomp/releases/latest"><b>Download</b></a>
+    <a href="https://github.com/FoxWorkshop/CTTR_Recomp/releases/latest"><b>Download</b></a>
     ·
     <a href="#minimum-system-requirements"><b>Requirements</b></a>
     ·
@@ -26,10 +26,10 @@
 
 ---
 
-Shadow Recompiled is an unofficial PC port of the original Xbox version of Shadow the Hedgehog (2005) created through the process of static recompilation.
+CTTR Recompiled is an unofficial PC port of the original Xbox version of Shadow the Hedgehog (2005) created through the process of static recompilation.
 The port supports Windows and Linux.
 
-**This project does not include any game assets. You must provide the files from your own legally acquired copy of the game to install or build Shadow Recompiled.**
+**This project does not include any game assets. You must provide the files from your own legally acquired copy of the game to install or build CTTR Recompiled.**
 
 [XboxRecomp2] (previously [XboxRecomp](https://github.com/FoxWorkshop/XboxRecomp)) is the main recompiler used for converting the game's original x86 code into compatible C++. 
 The development of that recompiler was directly inspired by [XenonRecomp](https://github.com/hedge-dev/XenonRecomp), which was used to create [Sonic Unleashed Recompiled](https://github.com/hedge-dev/UnleashedRecomp).
@@ -131,12 +131,12 @@ Default keyboard controls:
 
 ### Do you have a website?
 
-Shadow Recompiled does not have an official website.
+CTTR Recompiled does not have an official website.
 
 **Please link here when directing anyone to the project.**
 
 > [!CAUTION]
-> Do not download builds of Shadow Recompiled from anywhere but our [Releases](https://github.com/FoxWorkshop/ShadowRecomp/releases/latest) page.
+> Do not download builds of CTTR Recompiled from anywhere but our [Releases](https://github.com/FoxWorkshop/CTTR_Recomp/releases/latest) page.
 >
 > **We will never distribute builds on other websites, via Discord servers or via third-party update tools.**
 
@@ -147,8 +147,8 @@ Supporting these files would require an entirely new recompilation to handle all
 
 ### Where are save data & configs?
 
-- Windows: `%APPDATA%\ShadowRecomp\`
-- Linux: `~/.config/ShadowRecomp/`
+- Windows: `%APPDATA%\CTTR_Recomp\`
+- Linux: `~/.config/CTTR_Recomp/`
 
 Inside, saves are in `save/` and settings in `config.toml`.
 
@@ -194,7 +194,7 @@ You will need to use a SFX Restoration mod to fix these defects.
 
 ### What other platforms will be supported?
 
-Experimental ARM and MacOS builds can be found [here](https://github.com/FoxWorkshop/ShadowRecomp/issues/270)
+Experimental ARM and MacOS builds can be found [here](https://github.com/FoxWorkshop/CTTR_Recomp/issues/270)
 
 Platforms that require more significant modifications (such as touch screen / mobile support) should make a fork.
 
@@ -208,7 +208,7 @@ Before reporting any issues, check if they are listed [here][issues].
 
 ## Credits
 
-### Shadow Recompiled
+### CTTR Recompiled
 
 - [Sora](https://github.com/Sora-yx): Creator and Lead Developer of the recompilation, as well as the developer of technologies created for it such as [XboxRecomp](https://github.com/FoxWorkshop/XboxRecomp) (before the XboxRecomp2 switch) and [XShaderRecomp](https://github.com/FoxWorkshop/XShaderRecomp). Provided French localization for the custom menus. Final design decisions and UI for installer, achievements, and other custom menus.
 
@@ -257,9 +257,9 @@ Before reporting any issues, check if they are listed [here][issues].
 - [ocornut](https://github.com/ocornut): Creator of Dear ImGui, which is used as the backbone of the custom menus.
 
 
-[issues]: https://github.com/FoxWorkshop/ShadowRecomp/issues
-[all releases]: https://github.com/FoxWorkshop/ShadowRecomp/releases
-[issue 44]: https://github.com/FoxWorkshop/ShadowRecomp/issues/44
+[issues]: https://github.com/FoxWorkshop/CTTR_Recomp/issues
+[all releases]: https://github.com/FoxWorkshop/CTTR_Recomp/releases
+[issue 44]: https://github.com/FoxWorkshop/CTTR_Recomp/issues/44
 [BUILDING.md]: /docs/BUILDING.md
 [XboxRecomp2]: https://sewer56.dev/XboxRecomp2
 [ultra0000]: https://github.com/ultra0000

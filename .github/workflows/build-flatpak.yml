@@ -18,7 +18,7 @@ jobs:
           {"name": "arm64", "runner": "ubuntu-26.04-arm"},
         ]
     env:
-      FLATPAK_ID: io.github.foxworkshop.shadowrecomp
+      FLATPAK_ID: io.github.foxworkshop.CTTR_Recomp
 
     steps:
       - name: Checkout Repository
@@ -60,10 +60,10 @@ jobs:
           key: ccache-${{ runner.os }}-${{ matrix.arch.name }}
 
       - name: Prepare Project
-        run: cp ./private/* ./ShadowRecompLib/private
+        run: cp ./private/* ./CTTR_RecompLib/private
 
       - name: Download XboxRecomp2
-        run: cmake -DVERSION=0.5.1 -DDESTINATION=out/xr2-bin -P ShadowRecompLib/cmake/recompile/select/download.cmake
+        run: cmake -DVERSION=0.5.1 -DDESTINATION=out/xr2-bin -P CTTR_RecompLib/cmake/recompile/select/download.cmake
 
       - name: Prepare Flatpak
         run: |
@@ -84,6 +84,6 @@ jobs:
       - name: Upload Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ShadowRecomp-Flatpak-${{ matrix.arch.name }}
+          name: CTTR_Recomp-Flatpak-${{ matrix.arch.name }}
           path: ./${{ env.FLATPAK_ID }}.flatpak
           retention-days: 3

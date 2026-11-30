@@ -1,6 +1,6 @@
 #include <os/registry.h>
 
-inline const wchar_t* g_registryRoot = L"Software\\ShadowRecomp";
+inline const wchar_t* g_registryRoot = L"Software\\CTTR_Recomp";
 
 inline bool os::registry::Init()
 {

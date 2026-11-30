@@ -1,4 +1,4 @@
-ShadowRecomp:
+CTTR_Recomp:
 audio - DONE
 cpu - DONE
 

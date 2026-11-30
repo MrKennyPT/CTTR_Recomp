@@ -21,7 +21,7 @@ endif()
 
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-project ("ShadowRecomp-ALL")
+project ("CTTR_Recomp-ALL")
 
 # Ship symbols with release builds (for now)
 if (MSVC)
@@ -60,5 +60,5 @@ add_subdirectory(${SHADOW_RECOMP_THIRDPARTY_ROOT})
 add_subdirectory(${SHADOW_RECOMP_TOOLS_ROOT})
 
 # Include sub-projects.
-add_subdirectory("ShadowRecompLib")
-add_subdirectory ("ShadowRecomp")
+add_subdirectory("CTTR_RecompLib")
+add_subdirectory ("CTTR_Recomp")

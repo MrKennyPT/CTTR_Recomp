@@ -1,4 +1,4 @@
-project("ShadowRecomp")
+project("CTTR_Recomp")
 
 if (WIN32)
     option(SHADOW_RECOMP_D3D12 "Add D3D12 support for rendering" ON)
@@ -329,19 +329,19 @@ if (WIN32)
     )
 
     # Set Win32 icon path.
-    set(WIN32_ICON_PATH "${PROJECT_SOURCE_DIR}/../ShadowRecompResources/images/game_icon.ico")
+    set(WIN32_ICON_PATH "${PROJECT_SOURCE_DIR}/../CTTR_RecompResources/images/game_icon.ico")
 
     configure_file("res/Win32_/res.rc.template" "${CMAKE_BINARY_DIR}/res.rc" @ONLY)
-    add_executable(ShadowRecomp ${SHADOW_RECOMP_CXX_SOURCES} "${CMAKE_BINARY_DIR}/res.rc")
+    add_executable(CTTR_Recomp ${SHADOW_RECOMP_CXX_SOURCES} "${CMAKE_BINARY_DIR}/res.rc")
 
      # Hide console for release configurations.
     if (${CMAKE_BUILD_TYPE} MATCHES "Release")
-        target_link_options(ShadowRecomp PRIVATE "/SUBSYSTEM:WINDOWS" "/ENTRY:mainCRTStartup")
+        target_link_options(CTTR_Recomp PRIVATE "/SUBSYSTEM:WINDOWS" "/ENTRY:mainCRTStartup")
     endif()
 
     # Link time increases build time in RelWithDebInfo by a lot without a cache
     if (CMAKE_INTERPROCEDURAL_OPTIMIZATION AND CMAKE_LINKER MATCHES "lld-link")
-        target_link_options(ShadowRecomp PRIVATE
+        target_link_options(CTTR_Recomp PRIVATE
             "/lldltocache:${CMAKE_BINARY_DIR}/lto.cache"
             "/lldltocachepolicy:cache_size_bytes=4g:prune_after=72h"
         )
@@ -353,27 +353,27 @@ elseif (APPLE)
             OUTPUT_VAR MACOS_BUNDLE_VERSION
     )
 
-    add_executable(ShadowRecomp MACOSX_BUNDLE
+    add_executable(CTTR_Recomp MACOSX_BUNDLE
             ${SHADOW_RECOMP_CXX_SOURCES}
             res/macos/game_icon.icns
     )
     set_source_files_properties(res/macos/game_icon.icns PROPERTIES
             MACOSX_PACKAGE_LOCATION Resources)
-    set_target_properties(ShadowRecomp PROPERTIES
-            OUTPUT_NAME "Shadow Recompiled"
+    set_target_properties(CTTR_Recomp PROPERTIES
+            OUTPUT_NAME "CTTR Recompiled"
             MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/res/macos/MacOSXBundleInfo.plist.in
-            MACOSX_BUNDLE_GUI_IDENTIFIER io.github.foxworkshop.shadowrecomp
-            MACOSX_BUNDLE_BUNDLE_NAME "Shadow Recompiled"
+            MACOSX_BUNDLE_GUI_IDENTIFIER io.github.foxworkshop.CTTR_Recomp
+            MACOSX_BUNDLE_BUNDLE_NAME "CTTR Recompiled"
             MACOSX_BUNDLE_BUNDLE_VERSION ${MACOS_BUNDLE_VERSION}
             MACOSX_BUNDLE_SHORT_VERSION_STRING ${MACOS_BUNDLE_VERSION}
             MACOSX_BUNDLE_ICON_FILE "game_icon.icns"
     )
 else()
-    add_executable(ShadowRecomp ${SHADOW_RECOMP_CXX_SOURCES})
+    add_executable(CTTR_Recomp ${SHADOW_RECOMP_CXX_SOURCES})
 endif()
 
 if (SHADOW_RECOMP_FLATPAK)
-    target_compile_definitions(ShadowRecomp PRIVATE
+    target_compile_definitions(CTTR_Recomp PRIVATE
         "GAME_INSTALL_DIRECTORY=\"/var/data\""
     )
 endif()
@@ -381,7 +381,7 @@ endif()
 if (SHADOW_RECOMP_D3D12)
     find_package(directx-headers CONFIG REQUIRED)
     find_package(directx12-agility CONFIG REQUIRED)
-    target_compile_definitions(ShadowRecomp PRIVATE 
+    target_compile_definitions(CTTR_Recomp PRIVATE 
         SHADOW_RECOMP_D3D12
         D3D12MA_USING_DIRECTX_HEADERS
         D3D12MA_OPTIONS16_SUPPORTED
@@ -405,18 +405,18 @@ FetchContent_MakeAvailable(nlohmann_json)
 
 if (SHADOW_RECOMP_D3D12)
     file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/D3D12)
-    add_custom_command(TARGET ShadowRecomp POST_BUILD
+    add_custom_command(TARGET CTTR_Recomp POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_PROPERTY:Microsoft::DirectX12-Core,IMPORTED_LOCATION_RELEASE> ${CMAKE_CURRENT_BINARY_DIR}/D3D12
         COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_PROPERTY:Microsoft::DirectX12-Layers,IMPORTED_LOCATION_DEBUG> ${CMAKE_CURRENT_BINARY_DIR}/D3D12
-        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_PROPERTY:Microsoft::DirectXShaderCompiler,IMPORTED_LOCATION> $<TARGET_FILE_DIR:ShadowRecomp>
-        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_PROPERTY:Microsoft::DXIL,IMPORTED_LOCATION> $<TARGET_FILE_DIR:ShadowRecomp>
+        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_PROPERTY:Microsoft::DirectXShaderCompiler,IMPORTED_LOCATION> $<TARGET_FILE_DIR:CTTR_Recomp>
+        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_PROPERTY:Microsoft::DXIL,IMPORTED_LOCATION> $<TARGET_FILE_DIR:CTTR_Recomp>
        COMMAND_EXPAND_LISTS
     )
     
     find_file(DIRECTX_DXIL_LIBRARY "dxil.dll")
 #    file(COPY ${DIRECTX_DXIL_LIBRARY} DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 
-    target_link_libraries(ShadowRecomp PRIVATE
+    target_link_libraries(CTTR_Recomp PRIVATE
         Microsoft::DirectX-Headers 
         Microsoft::DirectX-Guids 
         Microsoft::DirectX12-Agility
@@ -427,7 +427,7 @@ if (SHADOW_RECOMP_D3D12)
 endif()
 
 if (WIN32)
-    target_link_libraries(ShadowRecomp PRIVATE
+    target_link_libraries(CTTR_Recomp PRIVATE
         comctl32
         dwmapi
         ntdll
@@ -438,7 +438,7 @@ if (WIN32)
     )
 endif()
 
-target_link_libraries(ShadowRecomp PRIVATE
+target_link_libraries(CTTR_Recomp PRIVATE
     discord-rpc
     fmt::fmt
     libzstd_static
@@ -448,7 +448,7 @@ target_link_libraries(ShadowRecomp PRIVATE
     SDL3::SDL3-static
     SDL3_mixer::SDL3_mixer
     tomlplusplus::tomlplusplus
-    ShadowRecompLib
+    CTTR_RecompLib
     xxHash::xxhash
     plume
     XShaderRecompLib
@@ -460,30 +460,30 @@ target_link_libraries(ShadowRecomp PRIVATE
 
 target_compile_definitions(XShaderRecompLib PRIVATE SHADOW_RECOMP $<$<CONFIG:Release>:XSHADER_RECOMP_NOLOGGING>)
 
-target_include_directories(ShadowRecomp PRIVATE
+target_include_directories(CTTR_Recomp PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${SHADOW_RECOMP_THIRDPARTY_INCLUDES}
 )
 
-target_compile_definitions(ShadowRecomp PRIVATE IMGUI_USER_CONFIG="gpu/imgui/imgui_config.h")
+target_compile_definitions(CTTR_Recomp PRIVATE IMGUI_USER_CONFIG="gpu/imgui/imgui_config.h")
 
 if (CMAKE_SYSTEM_NAME MATCHES "Linux")
     find_package(X11 REQUIRED)
-    target_include_directories(ShadowRecomp PRIVATE ${X11_INCLUDE_DIR})
-    target_link_libraries(ShadowRecomp PRIVATE ${X11_LIBRARIES})
+    target_include_directories(CTTR_Recomp PRIVATE ${X11_INCLUDE_DIR})
+    target_link_libraries(CTTR_Recomp PRIVATE ${X11_LIBRARIES})
     find_package(Freetype REQUIRED)
-    target_link_libraries(ShadowRecomp PRIVATE Freetype::Freetype)
+    target_link_libraries(CTTR_Recomp PRIVATE Freetype::Freetype)
     find_package(DBus1 CONFIG REQUIRED)
-    target_link_libraries(ShadowRecomp PRIVATE dbus-1)
+    target_link_libraries(CTTR_Recomp PRIVATE dbus-1)
 
-    set_target_properties(ShadowRecomp PROPERTIES BUILD_RPATH "$ORIGIN")
-    add_custom_command(TARGET ShadowRecomp POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_PROPERTY:Microsoft::DirectXShaderCompiler,IMPORTED_LOCATION> $<TARGET_FILE_DIR:ShadowRecomp>
+    set_target_properties(CTTR_Recomp PROPERTIES BUILD_RPATH "$ORIGIN")
+    add_custom_command(TARGET CTTR_Recomp POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_PROPERTY:Microsoft::DirectXShaderCompiler,IMPORTED_LOCATION> $<TARGET_FILE_DIR:CTTR_Recomp>
         COMMAND_EXPAND_LISTS
     )
 endif()
 
-target_precompile_headers(ShadowRecomp PUBLIC ${SHADOW_RECOMP_PRECOMPILED_HEADERS})
+target_precompile_headers(CTTR_Recomp PUBLIC ${SHADOW_RECOMP_PRECOMPILED_HEADERS})
 
 function(compile_shader FILE_PATH TARGET_NAME)
     set(FILE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/gpu/shader/${FILE_PATH}.hlsl)
@@ -494,14 +494,14 @@ function(compile_shader FILE_PATH TARGET_NAME)
             COMMAND ${DIRECTX_DXC_TOOL} -T ${TARGET_NAME} -HV 2021 -all-resources-bound -Wno-ignored-attributes -Fh ${FILE_PATH}.dxil.h ${FILE_PATH} -Vn g_${VARIABLE_NAME}_dxil
             DEPENDS ${FILE_PATH}
         )
-        target_sources(ShadowRecomp PRIVATE ${FILE_PATH}.dxil.h)
+        target_sources(CTTR_Recomp PRIVATE ${FILE_PATH}.dxil.h)
     endif()
     add_custom_command(
         OUTPUT ${FILE_PATH}.spirv.h
         COMMAND ${DIRECTX_DXC_TOOL} -T ${TARGET_NAME} -HV 2021 -all-resources-bound -spirv -fvk-use-dx-layout ${ARGN} -Fh ${FILE_PATH}.spirv.h ${FILE_PATH} -Vn g_${VARIABLE_NAME}_spirv
         DEPENDS ${FILE_PATH}
     )
-    target_sources(ShadowRecomp PRIVATE ${FILE_PATH}.spirv.h)
+    target_sources(CTTR_Recomp PRIVATE ${FILE_PATH}.spirv.h)
 endfunction()
 
 ################################################################################
@@ -512,7 +512,7 @@ endfunction()
 include("${SHADOW_RECOMP_TOOLS_ROOT}/XShaderRecomp/XShaderRecomp/fixed_function/XShaderRecompFixedFunction.cmake")
 
 xsr_add_fixed_function_shaders(
-    TARGET ShadowRecomp
+    TARGET CTTR_Recomp
     DXC ${DIRECTX_DXC_TOOL}
     DXIL ${SHADOW_RECOMP_D3D12}
     DXIL_MACRO SHADOW_RECOMP_D3D12
@@ -574,65 +574,65 @@ generate_aggregate_header(
     "${CMAKE_CURRENT_SOURCE_DIR}/api/Shadow.h"
 )
 
-set(RESOURCES_SOURCE_PATH "${PROJECT_SOURCE_DIR}/../ShadowRecompResources")
+set(RESOURCES_SOURCE_PATH "${PROJECT_SOURCE_DIR}/../CTTR_RecompResources")
 set(RESOURCES_OUTPUT_PATH "${PROJECT_SOURCE_DIR}/res")
 
 ## Miscellaneous ##
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/bc_diff/button_bc_diff_gc.bin" DEST_FILE "${RESOURCES_OUTPUT_PATH}/bc_diff/button_bc_diff_gc.bin" ARRAY_NAME "g_button_bc_diff_gc" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/bc_diff/button_bc_diff_ps2.bin" DEST_FILE "${RESOURCES_OUTPUT_PATH}/bc_diff/button_bc_diff_ps2.bin" ARRAY_NAME "g_button_bc_diff_ps2" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/font/im_font_atlas.bin" DEST_FILE "${RESOURCES_OUTPUT_PATH}/font/im_font_atlas.bin" ARRAY_NAME "g_im_font_atlas" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/font/im_font_atlas.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/font/im_font_atlas.png" ARRAY_NAME "g_im_font_atlas_texture" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/Options.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/Options.png" ARRAY_NAME "g_optionsText" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/Options2.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/Options2.png" ARRAY_NAME "g_options_bg2" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/HPgauge.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/HPgauge.png" ARRAY_NAME "g_hpGauge" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/options_icons.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/options_icons.png" ARRAY_NAME "g_optionsIcons" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/TitleBg.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/TitleBg.png" ARRAY_NAME "g_options_bg" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/controllerBtn.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/controllerBtn.png" ARRAY_NAME "g_controller" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/bc_diff/button_bc_diff_gc.bin" DEST_FILE "${RESOURCES_OUTPUT_PATH}/bc_diff/button_bc_diff_gc.bin" ARRAY_NAME "g_button_bc_diff_gc" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/bc_diff/button_bc_diff_ps2.bin" DEST_FILE "${RESOURCES_OUTPUT_PATH}/bc_diff/button_bc_diff_ps2.bin" ARRAY_NAME "g_button_bc_diff_ps2" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/font/im_font_atlas.bin" DEST_FILE "${RESOURCES_OUTPUT_PATH}/font/im_font_atlas.bin" ARRAY_NAME "g_im_font_atlas" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/font/im_font_atlas.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/font/im_font_atlas.png" ARRAY_NAME "g_im_font_atlas_texture" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/Options.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/Options.png" ARRAY_NAME "g_optionsText" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/Options2.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/Options2.png" ARRAY_NAME "g_options_bg2" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/HPgauge.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/HPgauge.png" ARRAY_NAME "g_hpGauge" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/options_icons.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/options_icons.png" ARRAY_NAME "g_optionsIcons" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/TitleBg.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/TitleBg.png" ARRAY_NAME "g_options_bg" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/controllerBtn.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/controllerBtn.png" ARRAY_NAME "g_controller" COMPRESSION_TYPE "zstd")
 
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/arrow.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/arrow.png" ARRAY_NAME "g_arrow" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/arrow.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/arrow.png" ARRAY_NAME "g_arrow" COMPRESSION_TYPE "zstd")
 
 ## 3P/4P HUD ##
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/mp_hud_ring.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/mp_hud_ring.png" ARRAY_NAME "g_mpHudRing" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/mp_hud_ammo.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/mp_hud_ammo.png" ARRAY_NAME "g_mpHudAmmo" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/mp_hud_ammo_types.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/mp_hud_ammo_types.png" ARRAY_NAME "g_mpHudAmmoTypes" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/mp_hud_digits.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/mp_hud_digits.png" ARRAY_NAME "g_mpHudDigits" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/mp_hud_meter.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/mp_hud_meter.png" ARRAY_NAME "g_mpHudMeter" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/mp_hud_mission.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/mp_hud_mission.png" ARRAY_NAME "g_mpHudMission" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/mp_hud_ring.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/mp_hud_ring.png" ARRAY_NAME "g_mpHudRing" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/mp_hud_ammo.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/mp_hud_ammo.png" ARRAY_NAME "g_mpHudAmmo" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/mp_hud_ammo_types.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/mp_hud_ammo_types.png" ARRAY_NAME "g_mpHudAmmoTypes" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/mp_hud_digits.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/mp_hud_digits.png" ARRAY_NAME "g_mpHudDigits" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/mp_hud_meter.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/mp_hud_meter.png" ARRAY_NAME "g_mpHudMeter" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/common/mp_hud_mission.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/common/mp_hud_mission.png" ARRAY_NAME "g_mpHudMission" COMPRESSION_TYPE "zstd")
 
 ## Installer ##
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/installer/FoxLogo.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/installer/FoxLogo.png" ARRAY_NAME "g_foxLogo" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/installer/installer_bg.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/installer/installer_bg.png" ARRAY_NAME "g_installer_bg" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/installer/FoxLogo.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/installer/FoxLogo.png" ARRAY_NAME "g_foxLogo" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/installer/installer_bg.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/installer/installer_bg.png" ARRAY_NAME "g_installer_bg" COMPRESSION_TYPE "zstd")
 
 ## Game Icon ##
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/game_icon.bmp" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/game_icon.bmp" ARRAY_NAME "g_game_icon")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/game_icon.bmp" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/game_icon.bmp" ARRAY_NAME "g_game_icon")
 
 ## Audio #
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/music/installer.ogg" DEST_FILE "${RESOURCES_OUTPUT_PATH}/music/installer.ogg" ARRAY_NAME "g_installer_music")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/sounds/sys_menu_ok.ogg" DEST_FILE "${RESOURCES_OUTPUT_PATH}/sounds/sys_menu_ok.ogg" ARRAY_NAME "g_sys_menu_ok")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/sounds/sys_menu_cursor.ogg" DEST_FILE "${RESOURCES_OUTPUT_PATH}/sounds/sys_menu_cursor.ogg" ARRAY_NAME "g_sys_menu_cursor")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/sounds/sys_menu_invalid.ogg" DEST_FILE "${RESOURCES_OUTPUT_PATH}/sounds/sys_menu_invalid.ogg" ARRAY_NAME "g_sys_menu_invalid")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/sounds/sys_menu_cancel.ogg" DEST_FILE "${RESOURCES_OUTPUT_PATH}/sounds/sys_menu_cancel.ogg" ARRAY_NAME "g_sys_menu_cancel")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/music/installer.ogg" DEST_FILE "${RESOURCES_OUTPUT_PATH}/music/installer.ogg" ARRAY_NAME "g_installer_music")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/sounds/sys_menu_ok.ogg" DEST_FILE "${RESOURCES_OUTPUT_PATH}/sounds/sys_menu_ok.ogg" ARRAY_NAME "g_sys_menu_ok")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/sounds/sys_menu_cursor.ogg" DEST_FILE "${RESOURCES_OUTPUT_PATH}/sounds/sys_menu_cursor.ogg" ARRAY_NAME "g_sys_menu_cursor")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/sounds/sys_menu_invalid.ogg" DEST_FILE "${RESOURCES_OUTPUT_PATH}/sounds/sys_menu_invalid.ogg" ARRAY_NAME "g_sys_menu_invalid")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/sounds/sys_menu_cancel.ogg" DEST_FILE "${RESOURCES_OUTPUT_PATH}/sounds/sys_menu_cancel.ogg" ARRAY_NAME "g_sys_menu_cancel")
 
 ## Achievements #
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/achievementBG.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/achievementBG.png" ARRAY_NAME "g_achievementBG" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/achievementBtn.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/achievementBtn.png" ARRAY_NAME "g_achievementBtn" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/achievements_pause.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/achievements_pause.png" ARRAY_NAME "g_pauseAchievements" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/pure_hero.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/pure_hero.png" ARRAY_NAME "g_purehero" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/neutral_hero.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/neutral_hero.png" ARRAY_NAME "g_neutralhero" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/neutral_dark.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/neutral_dark.png" ARRAY_NAME "g_neutraldark" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/PlaceHolder.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/PlaceHolder.png" ARRAY_NAME "g_placeholder" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/pure_dark.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/pure_dark.png" ARRAY_NAME "g_puredark" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/pure_dark_hero.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/pure_dark_hero.png" ARRAY_NAME "g_puredarkhero" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/pure_hero_dark.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/pure_hero_dark.png" ARRAY_NAME "g_pureherodark" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/dark_dark.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/dark_dark.png" ARRAY_NAME "g_darkdark" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/dark_hero.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/dark_hero.png" ARRAY_NAME "g_darkhero" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/hero_dark.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/hero_dark.png" ARRAY_NAME "g_herodark" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/hero_hero.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/hero_hero.png" ARRAY_NAME "g_herohero" COMPRESSION_TYPE "zstd") 
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/A_Rank.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/A_Rank.png" ARRAY_NAME "g_arank" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/key.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/key.png" ARRAY_NAME "g_key" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/Bomb.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/bomb.png" ARRAY_NAME "g_bomb" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/tank.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/tank.png" ARRAY_NAME "g_tank" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/LastStoryComplete.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/LastStoryComplete.png" ARRAY_NAME "g_laststorycomplete" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/overlay.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/overlay.png" ARRAY_NAME "g_overlayAchievements" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/shthR.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/shthR.png" ARRAY_NAME "g_shthR" COMPRESSION_TYPE "zstd")
-BIN2C(TARGET_OBJ ShadowRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/Expert.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/expert.png" ARRAY_NAME "g_expert" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/achievementBG.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/achievementBG.png" ARRAY_NAME "g_achievementBG" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/achievementBtn.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/achievementBtn.png" ARRAY_NAME "g_achievementBtn" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/achievements_pause.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/achievements_pause.png" ARRAY_NAME "g_pauseAchievements" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/pure_hero.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/pure_hero.png" ARRAY_NAME "g_purehero" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/neutral_hero.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/neutral_hero.png" ARRAY_NAME "g_neutralhero" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/neutral_dark.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/neutral_dark.png" ARRAY_NAME "g_neutraldark" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/PlaceHolder.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/PlaceHolder.png" ARRAY_NAME "g_placeholder" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/pure_dark.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/pure_dark.png" ARRAY_NAME "g_puredark" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/pure_dark_hero.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/pure_dark_hero.png" ARRAY_NAME "g_puredarkhero" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/pure_hero_dark.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/pure_hero_dark.png" ARRAY_NAME "g_pureherodark" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/dark_dark.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/dark_dark.png" ARRAY_NAME "g_darkdark" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/dark_hero.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/dark_hero.png" ARRAY_NAME "g_darkhero" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/hero_dark.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/hero_dark.png" ARRAY_NAME "g_herodark" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/hero_hero.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/hero_hero.png" ARRAY_NAME "g_herohero" COMPRESSION_TYPE "zstd") 
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/A_Rank.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/A_Rank.png" ARRAY_NAME "g_arank" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/key.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/key.png" ARRAY_NAME "g_key" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/Bomb.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/bomb.png" ARRAY_NAME "g_bomb" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/tank.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/tank.png" ARRAY_NAME "g_tank" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/LastStoryComplete.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/LastStoryComplete.png" ARRAY_NAME "g_laststorycomplete" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/overlay.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/overlay.png" ARRAY_NAME "g_overlayAchievements" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/shthR.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/shthR.png" ARRAY_NAME "g_shthR" COMPRESSION_TYPE "zstd")
+BIN2C(TARGET_OBJ CTTR_Recomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/achievements/Expert.png" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/achievements/expert.png" ARRAY_NAME "g_expert" COMPRESSION_TYPE "zstd")

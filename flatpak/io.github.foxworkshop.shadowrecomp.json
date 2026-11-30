@@ -1,10 +1,10 @@
 {
-  "id": "io.github.foxworkshop.shadowrecomp",
+  "id": "io.github.foxworkshop.CTTR_Recomp",
   "runtime": "org.freedesktop.Platform",
   "runtime-version": "26.08",
   "sdk": "org.freedesktop.Sdk",
   "sdk-extensions": ["org.freedesktop.Sdk.Extension.llvm22"],
-  "command": "ShadowRecomp",
+  "command": "CTTR_Recomp",
   "finish-args": [
     "--share=network",
     "--socket=wayland",
@@ -20,17 +20,17 @@
   ],
   "modules": [
     {
-      "name": "ShadowRecomp",
+      "name": "CTTR_Recomp",
       "buildsystem": "simple",
       "build-commands": [
         "cmake --preset linux-release -DSHADOW_RECOMP_FLATPAK=ON -DSHADOW_RECOMP_XBOXRECOMP2=binary -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache",
-        "cmake --build out/build/linux-release --target ShadowRecomp",
+        "cmake --build out/build/linux-release --target CTTR_Recomp",
         "mkdir -p /app/bin",
-        "cp out/build/linux-release/ShadowRecomp/ShadowRecomp /app/bin/ShadowRecomp",
+        "cp out/build/linux-release/CTTR_Recomp/CTTR_Recomp /app/bin/CTTR_Recomp",
         "cp tools/XShaderRecomp/thirdparty/dxc-bin/lib/x64/libdxcompiler.so /app/bin/",
-        "install -Dm644 ShadowRecompResources/images/game_icon.png /app/share/icons/hicolor/128x128/apps/${FLATPAK_ID}.png",
-        "install -Dm644 flatpak/io.github.foxworkshop.shadowrecomp.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml",
-        "install -Dm644 flatpak/io.github.foxworkshop.shadowrecomp.desktop /app/share/applications/${FLATPAK_ID}.desktop"
+        "install -Dm644 CTTR_RecompResources/images/game_icon.png /app/share/icons/hicolor/128x128/apps/${FLATPAK_ID}.png",
+        "install -Dm644 flatpak/io.github.foxworkshop.CTTR_Recomp.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml",
+        "install -Dm644 flatpak/io.github.foxworkshop.CTTR_Recomp.desktop /app/share/applications/${FLATPAK_ID}.desktop"
       ],
       "sources": [
         {

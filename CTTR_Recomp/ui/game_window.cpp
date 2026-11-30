@@ -214,7 +214,7 @@ bool Window_OnSDLEvent(void*, SDL_Event* event)
 void GameWindow::Init(const char* sdlVideoDriver)
 {
 #ifdef __linux__
-    SDL_SetHint("SDL_APP_ID", "io.github.foxworkshop.shadowrecomp");
+    SDL_SetHint("SDL_APP_ID", "io.github.foxworkshop.CTTR_Recomp");
 #endif
 
     if (sdlVideoDriver)
@@ -249,7 +249,7 @@ void GameWindow::Init(const char* sdlVideoDriver)
         GameWindow::ResetDimensions();
 
     auto props = SDL_CreateProperties();
-    SDL_SetStringProperty(props, SDL_PROP_WINDOW_CREATE_TITLE_STRING, "Shadow Recompiled");
+    SDL_SetStringProperty(props, SDL_PROP_WINDOW_CREATE_TITLE_STRING, "CTTR Recompiled");
     SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_X_NUMBER, s_x);
     SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_Y_NUMBER, s_y);
     SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, s_width);
@@ -359,7 +359,7 @@ const char* GameWindow::GetTitle()
         return "SHADOW THE HEDGEHOG(TM)";
     }
 
-    return "Shadow Recompiled";
+    return "CTTR Recompiled";
 }
 
 void GameWindow::SetTitle(const char* title)

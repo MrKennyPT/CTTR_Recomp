@@ -1238,7 +1238,7 @@ SHTHR_SOUNDDEVICE_Impl::SHTHR_SOUNDDEVICE_Impl()
 #endif
 
 	SDL_SetHint(SDL_HINT_AUDIO_CATEGORY, "playback");
-	SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_NAME_STRING, "Shadow Recompiled");
+	SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_NAME_STRING, "CTTR Recompiled");
 	SDL_SetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES, "512"); // necessary for weapon SFX timing (SDL default is 1024)
 
 	if (!SDL_InitSubSystem(SDL_INIT_AUDIO))

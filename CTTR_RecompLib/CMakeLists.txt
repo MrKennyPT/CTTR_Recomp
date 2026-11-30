@@ -1,4 +1,4 @@
-project("ShadowRecompLib")
+project("CTTR_RecompLib")
 
 add_compile_options(
     -fno-strict-aliasing
@@ -53,18 +53,18 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/shader/shader_cache.cpp")
     list(APPEND OPTIONAL_SOURCES "shader/shader_cache.cpp")
 endif()
 
-add_library(ShadowRecompLib 
+add_library(CTTR_RecompLib 
     ${SHADOW_RECOMP_X86_RECOMPILED_SOURCES}
     "shader/shader_cache.h"
     ${OPTIONAL_SOURCES}
 )
 
-target_include_directories(ShadowRecompLib PUBLIC ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
-target_precompile_headers(ShadowRecompLib PUBLIC "${CMAKE_CURRENT_BINARY_DIR}/x86/x86_recomp_shared.h")
+target_include_directories(CTTR_RecompLib PUBLIC ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+target_precompile_headers(CTTR_RecompLib PUBLIC "${CMAKE_CURRENT_BINARY_DIR}/x86/x86_recomp_shared.h")
 
 # Speed hack: x87 emulation in double instead of long double.
 # MSVC long double is already 64-bit, so this only affects GCC/Clang.
 option(X87_DOUBLE_PRECISION "x87 emulation in double instead of long double" ON)
 if (X87_DOUBLE_PRECISION)
-    target_compile_definitions(ShadowRecompLib PUBLIC X87_DOUBLE_PRECISION)
+    target_compile_definitions(CTTR_RecompLib PUBLIC X87_DOUBLE_PRECISION)
 endif()

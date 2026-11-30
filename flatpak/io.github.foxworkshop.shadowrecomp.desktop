@@ -1,8 +1,8 @@
 [Desktop Entry]
-Name=Shadow Recompiled
-Exec=/app/bin/ShadowRecomp
+Name=CTTR Recompiled
+Exec=/app/bin/CTTR_Recomp
 Type=Application
-Icon=io.github.foxworkshop.shadowrecomp
+Icon=io.github.foxworkshop.CTTR_Recomp
 Categories=Game;
 Comment=Static recompilation of Shadow the Hedgehog (2005)
-MimeType=x-scheme-handler/shadowrecomp
+MimeType=x-scheme-handler/CTTR_Recomp

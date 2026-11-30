@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.foxworkshop.shadowrecomp</id>
+  <id>io.github.foxworkshop.CTTR_Recomp</id>
 
-  <name>Shadow Recompiled</name>
+  <name>CTTR Recompiled</name>
   <summary>An unofficial PC port of Shadow the Hedgehog (2005)</summary>
 
   <metadata_license>CC0-1.0</metadata_license>
@@ -18,9 +18,9 @@
     <p>
       An unofficial PC port of the original Xbox version of Shadow the Hedgehog (2005) created through the process of static recompilation
 
-      https://github.com/FoxWorkshop/ShadowRecomp
+      https://github.com/FoxWorkshop/CTTR_Recomp
     </p>
   </description>
 
-  <launchable type="desktop-id">io.github.foxworkshop.shadowrecomp.desktop</launchable>
+  <launchable type="desktop-id">io.github.foxworkshop.CTTR_Recomp.desktop</launchable>
 </component>

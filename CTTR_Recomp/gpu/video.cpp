@@ -2424,7 +2424,7 @@ static void BeginCommandList(bool canResizeSurfaces)
 	g_backBuffer->layout = RenderTextureLayout::UNKNOWN;
 
 	// Below is commented out as it was causing Stage1 textures to render as null for a few frames under certain camera angles
-	// See https://github.com/FoxWorkshop/ShadowRecomp/issues/31
+	// See https://github.com/FoxWorkshop/CTTR_Recomp/issues/31
 	/*
 	for (size_t i = 0; i < 16; i++)
 	{

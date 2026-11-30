@@ -16,10 +16,10 @@ If you want to work on something big or time consuming, open an issue, or reach 
 # We're all Living, Breathing, People
 
 > [!NOTE]
-> Please remember that ShadowRecomp was created and maintained by people in their spare time
+> Please remember that CTTR_Recomp was created and maintained by people in their spare time
 > for no financial gain.
 
-ShadowRecomp is human made by people, for other people.
+CTTR_Recomp is human made by people, for other people.
 
 ## Issues, Pull Requests
 
@@ -83,5 +83,5 @@ If you are working on nontrivial code- be prepared to explain yourself.
 - **Do not copy original game code 1:1**: We once again, don't own the copyright. Replacing the code is OK- copying is not.
 - **Consider the maintenance burden**: For example, if you want to add something we have no intent to maintain (e.g. a DX11/Metal port), you'll be expected to maintain it. (handle bugs, etc.)
     - Broken features with no maintainers will be removed.
-- **Do not share proprietary material**: Do not read the Xbox SDK; reverse engineer it, or work with any other proprietary material that is not publicly available. ShadowRecomp is a [clean-room](https://en.wikipedia.org/wiki/Clean-room_design) implementation that used only CXBX-Reloaded as reference. We do not want any legal issues.
+- **Do not share proprietary material**: Do not read the Xbox SDK; reverse engineer it, or work with any other proprietary material that is not publicly available. CTTR_Recomp is a [clean-room](https://en.wikipedia.org/wiki/Clean-room_design) implementation that used only CXBX-Reloaded as reference. We do not want any legal issues.
 - Not interested in mobile ports.

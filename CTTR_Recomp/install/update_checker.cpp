@@ -15,9 +15,9 @@
 
 using json = nlohmann::json;
 
-static const char *CHECK_URL = "https://api.github.com/repos/FoxWorkshop/ShadowRecomp/releases/latest";
-static const char *VISIT_URL = "https://github.com/FoxWorkshop/ShadowRecomp/releases/latest";
-static const char *USER_AGENT = "ShadowRecomp-Agent";
+static const char *CHECK_URL = "https://api.github.com/repos/FoxWorkshop/CTTR_Recomp/releases/latest";
+static const char *VISIT_URL = "https://github.com/FoxWorkshop/CTTR_Recomp/releases/latest";
+static const char *USER_AGENT = "CTTR_Recomp-Agent";
 
 static std::atomic<bool> g_updateCheckerInProgress = false;
 static std::atomic<bool> g_updateCheckerFinished = false;

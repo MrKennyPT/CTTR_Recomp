@@ -29,12 +29,12 @@ shows the command to run:
 ```bash
 python3 tools/XShaderRecomp/XShaderRecomp/fixed_function/fixed_function_pixel_shader/generate.py \
     --states tools/XShaderRecomp/XShaderRecomp/fixed_function/fixed_function_pixel_shader/states.jsonl \
-    --output ShadowRecomp/gpu/ubershaders/generated/fixed_function_pixel_shader \
+    --output CTTR_Recomp/gpu/ubershaders/generated/fixed_function_pixel_shader \
     --dxil-macro SHADOW_RECOMP_D3D12
 
 python3 tools/XShaderRecomp/XShaderRecomp/fixed_function/fixed_function_vertex_shader/generate.py \
     --states tools/XShaderRecomp/XShaderRecomp/fixed_function/fixed_function_vertex_shader/states.jsonl \
-    --output ShadowRecomp/gpu/ubershaders/generated/fixed_function_vertex_shader \
+    --output CTTR_Recomp/gpu/ubershaders/generated/fixed_function_vertex_shader \
     --dxil-macro SHADOW_RECOMP_D3D12
 ```
 

@@ -103,34 +103,34 @@ jobs:
           & "$llvm\clang-cl.exe" --version
 
       - name: Prepare Project
-        run: copy .\private\* .\ShadowRecompLib\private
+        run: copy .\private\* .\CTTR_RecompLib\private
 
       - name: Configure Project
         run: cmake . --preset ${{ env.CMAKE_PRESET }} -DSHADOW_RECOMP_XBOXRECOMP2=binary -DSHADOW_RECOMP_MARCH=${{ env.SHADOW_RECOMP_MARCH }}
         # -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache
 
       - name: Build Project
-        run: cmake --build .\out\build\${{ env.CMAKE_PRESET }} --target ShadowRecomp
+        run: cmake --build .\out\build\${{ env.CMAKE_PRESET }} --target CTTR_Recomp
 
       - name: Pack Release
         run: |
           New-Item -ItemType Directory -Path .\release\D3D12
 
-          Move-Item -Path ".\out\build\${{ env.CMAKE_PRESET }}\ShadowRecomp\D3D12\D3D12Core.dll" -Destination ".\release\D3D12\D3D12Core.dll"
-          Move-Item -Path ".\out\build\${{ env.CMAKE_PRESET }}\ShadowRecomp\dxcompiler.dll" -Destination ".\release\dxcompiler.dll"
-          Move-Item -Path ".\out\build\${{ env.CMAKE_PRESET }}\ShadowRecomp\dxil.dll" -Destination ".\release\dxil.dll"
-          Move-Item -Path ".\out\build\${{ env.CMAKE_PRESET }}\ShadowRecomp\ShadowRecomp.exe" -Destination ".\release\ShadowRecomp.exe"
+          Move-Item -Path ".\out\build\${{ env.CMAKE_PRESET }}\CTTR_Recomp\D3D12\D3D12Core.dll" -Destination ".\release\D3D12\D3D12Core.dll"
+          Move-Item -Path ".\out\build\${{ env.CMAKE_PRESET }}\CTTR_Recomp\dxcompiler.dll" -Destination ".\release\dxcompiler.dll"
+          Move-Item -Path ".\out\build\${{ env.CMAKE_PRESET }}\CTTR_Recomp\dxil.dll" -Destination ".\release\dxil.dll"
+          Move-Item -Path ".\out\build\${{ env.CMAKE_PRESET }}\CTTR_Recomp\CTTR_Recomp.exe" -Destination ".\release\CTTR_Recomp.exe"
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ShadowRecomp-Windows-${{ env.CMAKE_PRESET }}${{ env.MARCH_SUFFIX }}
+          name: CTTR_Recomp-Windows-${{ env.CMAKE_PRESET }}${{ env.MARCH_SUFFIX }}
           path: .\release
           retention-days: 3
 
       - name: Upload PDB
         uses: actions/upload-artifact@v7
         with:
-          name: ShadowRecomp-Windows-${{ env.CMAKE_PRESET }}${{ env.MARCH_SUFFIX }}-PDB
-          path: .\out\build\${{ env.CMAKE_PRESET }}\ShadowRecomp\ShadowRecomp.pdb
+          name: CTTR_Recomp-Windows-${{ env.CMAKE_PRESET }}${{ env.MARCH_SUFFIX }}-PDB
+          path: .\out\build\${{ env.CMAKE_PRESET }}\CTTR_Recomp\CTTR_Recomp.pdb
           retention-days: 3

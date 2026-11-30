@@ -2,7 +2,7 @@
 
 #include <mod/mod_loader.h>
 
-#define USER_DIRECTORY "ShadowRecomp"
+#define USER_DIRECTORY "CTTR_Recomp"
 
 #ifndef GAME_INSTALL_DIRECTORY
 #define GAME_INSTALL_DIRECTORY "."
