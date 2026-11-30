@@ -91,7 +91,7 @@ Crash Tag Team Racing Recompiled does not have an official website.
 **Please link here when directing anyone to the project.**
 
 > [!CAUTION]
-> Do not download builds of Crash Tag Team Racing Recompiled6 from anywhere but our [Releases](https://github.com/MrKennyPT/CTTR_Recomp/releases/latest) page.
+> Do not download builds of Crash Tag Team Racing Recompiled from anywhere but our [Releases](https://github.com/MrKennyPT/CTTR_Recomp/releases/latest) page.
 >
 > **We will never distribute builds on other websites, via Discord servers or via third-party update tools.**
 
